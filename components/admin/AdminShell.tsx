@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAppPathname } from "@/hooks/useAppPathname";
-import { ReactNode, useMemo } from "react";
+import { ReactNode, useMemo, useState } from "react";
 import { adminGroups, adminGroupTitles, adminTables, type AdminGroup } from "@/lib/adminTables";
 import { getUserIdentity } from "@/lib/auth";
 import { useAdminGuard } from "@/hooks/useAdminGuard";
@@ -12,6 +12,8 @@ import { useLocale } from "@/stores/useLocaleStore";
 import { useGameSessionStore } from "@/stores/useGameSessionStore";
 import { adminShellMessages } from "./AdminShell.messages";
 import AdminIcon, { AdminIconName } from "./AdminIcon";
+
+export const STATS_PATH = "/admin/estadisticas";
 
 const groupIcons: Record<AdminGroup, AdminIconName> = {
   cases: "folder",
@@ -27,6 +29,9 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   const allowed = useAdminGuard();
   const pathname = useAppPathname();
   const router = useRouter();
+  // En celular la barra lateral es un cajón; guardar la ruta donde se abrió lo cierra solo al navegar
+  const [menuOpenAt, setMenuOpenAt] = useState<string | null>(null);
+  const menuOpen = menuOpenAt === pathname;
 
   const identity = useMemo(() => (allowed ? getUserIdentity() : { name: "", email: "" }), [allowed]);
 
@@ -53,15 +58,34 @@ export default function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen flex bg-[#0a0f18] text-slate-200">
-      {/* ── Barra lateral ── */}
-      <aside className="w-64 shrink-0 bg-[#0d1421] border-r border-white/[0.06] flex flex-col sticky top-0 h-screen">
-        <Link href="/admin" className="flex items-center gap-3 px-5 h-16 border-b border-white/[0.06]">
-          <span className="size-8 rounded-lg bg-[#E1C380] text-[#0a0f18] text-xs font-bold flex items-center justify-center">CA</span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-sm font-semibold text-slate-100">Crímenes Argentinos</span>
-            <span className="text-[11px] text-slate-500">{t("administration")}</span>
-          </span>
-        </Link>
+      {/* ── Barra lateral (cajón en celular) ── */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-40 bg-black/60 md:hidden" onClick={() => setMenuOpenAt(null)} aria-hidden="true" />
+      )}
+      <aside
+        id="admin-sidebar"
+        onKeyDown={(e) => e.key === "Escape" && setMenuOpenAt(null)}
+        className={`fixed inset-y-0 left-0 z-40 w-64 max-w-[85vw] shrink-0 bg-[#0d1421] border-r border-white/[0.06] flex flex-col h-dvh transition-transform duration-200 md:sticky md:top-0 md:z-auto md:h-screen md:translate-x-0 ${
+          menuOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"
+        }`}
+      >
+        <div className="flex items-center h-16 border-b border-white/[0.06]">
+          <Link href="/admin" className="flex-1 min-w-0 flex items-center gap-3 px-5 h-full">
+            <span className="size-8 rounded-lg bg-[#E1C380] text-[#0a0f18] text-xs font-bold flex items-center justify-center">CA</span>
+            <span className="flex flex-col leading-tight">
+              <span className="text-sm font-semibold text-slate-100">Crímenes Argentinos</span>
+              <span className="text-[11px] text-slate-500">{t("administration")}</span>
+            </span>
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMenuOpenAt(null)}
+            aria-label={t("closeMenu")}
+            className="md:hidden mr-3 size-9 rounded-md flex items-center justify-center text-slate-400 hover:text-slate-200 hover:bg-white/[0.06]"
+          >
+            <AdminIcon name="close" className="size-5" />
+          </button>
+        </div>
 
         <nav className="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-5">
           <Link
@@ -72,6 +96,15 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           >
             <AdminIcon name="home" />
             {t("home")}
+          </Link>
+          <Link
+            href={STATS_PATH}
+            className={`-mt-4 flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors ${
+              pathname === STATS_PATH ? "bg-white/[0.06] text-white" : "text-slate-400 hover:text-slate-200 hover:bg-white/[0.03]"
+            }`}
+          >
+            <AdminIcon name="chart" />
+            {t("stats")}
           </Link>
 
           {adminGroups.map((group) => (
@@ -124,23 +157,39 @@ export default function AdminShell({ children }: { children: ReactNode }) {
 
       {/* ── Contenido ── */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="h-16 shrink-0 border-b border-white/[0.06] bg-[#0a0f18]/80 backdrop-blur sticky top-0 z-20 flex items-center px-8">
-          <nav className="flex items-center gap-2 text-sm text-slate-500">
+        <header className="h-16 shrink-0 border-b border-white/[0.06] bg-[#0a0f18]/80 backdrop-blur sticky top-0 z-20 flex items-center gap-3 px-4 md:px-8">
+          <button
+            type="button"
+            onClick={() => setMenuOpenAt(pathname)}
+            aria-label={t("openMenu")}
+            aria-controls="admin-sidebar"
+            aria-expanded={menuOpen}
+            className="md:hidden -ml-1 size-9 shrink-0 rounded-md flex items-center justify-center text-slate-300 hover:bg-white/[0.06]"
+          >
+            <AdminIcon name="menu" className="size-5" />
+          </button>
+          <nav className="min-w-0 flex items-center gap-2 text-sm text-slate-500 whitespace-nowrap overflow-hidden">
             <Link href="/admin" className="hover:text-slate-300">
               {t("panel")}
             </Link>
+            {pathname === STATS_PATH && (
+              <>
+                <span>/</span>
+                <span className="text-slate-200">{t("stats")}</span>
+              </>
+            )}
             {current && (
               <>
                 <span>/</span>
-                <span>{adminGroupTitles[current.group][locale]}</span>
-                <span>/</span>
-                <span className="text-slate-200">{current.title[locale]}</span>
+                <span className="hidden sm:inline">{adminGroupTitles[current.group][locale]}</span>
+                <span className="hidden sm:inline">/</span>
+                <span className="text-slate-200 truncate">{current.title[locale]}</span>
               </>
             )}
           </nav>
         </header>
 
-        <main className="flex-1 px-8 py-8">
+        <main className="flex-1 px-4 py-6 md:px-8 md:py-8">
           <div className="max-w-7xl mx-auto">{children}</div>
         </main>
       </div>
