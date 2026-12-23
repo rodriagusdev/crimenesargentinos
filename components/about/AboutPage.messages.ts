@@ -53,6 +53,7 @@ export const aboutMessages = defineMessages({
     roleArt2: "Diseñador gráfico (Fase 2)",
     roleDemos: "Presentador de demos y defensa del proyecto (Fase 1)",
     logoAlt: "Crímenes Argentinos",
+    privacy: "Contamos visitas anónimas para saber cómo se usa el juego: sin cookies, sin datos personales y sin compartir nada con terceros.",
   },
   en: {
     gameTitle: "CRÍMENES ARGENTINOS",
@@ -103,5 +104,6 @@ export const aboutMessages = defineMessages({
     roleArt2: "Graphic designer (Phase 2)",
     roleDemos: "Demo presenter & project defense (Phase 1)",
     logoAlt: "Crímenes Argentinos",
+    privacy: "We count anonymous visits to see how the game is used: no cookies, no personal data, nothing shared with third parties.",
   },
 });

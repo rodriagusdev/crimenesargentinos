@@ -190,6 +190,7 @@ export default function AboutPage({ returnTo = "/login" }: { returnTo?: string }
         <div className="flex justify-center">
           <CafecitoButton />
         </div>
+        <p className="mx-auto max-w-md text-center font-serif text-xs italic text-[#FFF3C7]/50">{t("privacy")}</p>
       </main>
     </div>
   );
