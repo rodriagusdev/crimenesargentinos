@@ -51,7 +51,7 @@ export default function Login() {
 					{t("howToPlay")}
 				</Link>
 				<Link
-					href="/acerda-de?desde=principal"
+					href="/acerca-de?desde=principal"
 					className="py-2 text-[#FFF3C7]/80 hover:text-[#E1C380]"
 				>
 					{t("about")}

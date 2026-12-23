@@ -12,7 +12,19 @@ export const GAME_BG = "bg-[#070c16]";
 /**
  * `bright`: fondo más iluminado (viñeta más suave, resplandor más fuerte y más alto, y una luz difusa al centro)
  */
-export default function GameBackdrop({ glow = "245,158,11", bright = false }: { glow?: string; bright?: boolean }) {
+export default function GameBackdrop({
+  glow = "245,158,11",
+  bright = false,
+  belowNav = false,
+  topTape,
+}: {
+  glow?: string;
+  bright?: boolean;
+  /** Hay una barra de navegación arriba: la cinta de arriba baja para no pasar por detrás de los links */
+  belowNav?: boolean;
+  /** Posición e inclinación propias para la cinta de arriba (reemplaza las de por defecto) */
+  topTape?: string;
+}) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
       <div
@@ -34,7 +46,7 @@ export default function GameBackdrop({ glow = "245,158,11", bright = false }: { 
           background: `linear-gradient(180deg, rgba(${glow},${bright ? 0.28 : 0.16}), rgba(${glow},${bright ? 0.1 : 0.05}), transparent)`,
         }}
       />
-      <div className={`${TAPE} top-16 -rotate-[8deg] opacity-80`} />
+      <div className={`${TAPE} ${topTape ?? `${belowNav ? "top-40 sm:top-44" : "top-16"} -rotate-[8deg]`} opacity-80`} />
       <div className={`${TAPE} bottom-24 rotate-[6deg] opacity-60`} />
     </div>
   );

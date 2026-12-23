@@ -1,5 +1,6 @@
 "use client";
 
+import { getImageProps } from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 interface SeamlessBackgroundVideoProps {
@@ -19,6 +20,9 @@ export default function SeamlessBackgroundVideo({
   fadeDuration = 0.8,
   className = "absolute inset-0 h-full w-full object-cover pointer-events-none",
 }: SeamlessBackgroundVideoProps) {
+  // El póster es lo primero que se ve: versión optimizada (con width 960, next/image da el tamaño original)
+  const posterUrl = poster && getImageProps({ src: poster, alt: "", width: 960, height: 536 }).props.src;
+
   const v0Ref = useRef<HTMLVideoElement>(null);
   const v1Ref = useRef<HTMLVideoElement>(null);
 
@@ -142,7 +146,7 @@ export default function SeamlessBackgroundVideo({
       <video
         ref={v0Ref}
         src={src}
-        poster={poster}
+        poster={posterUrl}
         muted
         playsInline
         preload="auto"

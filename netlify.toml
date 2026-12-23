@@ -1,0 +1,19 @@
+# Caché del navegador para los archivos de public/. Sin esto Netlify los revalida en cada visita.
+# Un día guardados; después se siguen usando al instante mientras se busca la versión nueva en segundo plano.
+# La regla de /images también vale para las versiones optimizadas de next/image.
+# Si se reemplaza una imagen conservando el nombre, quien ya la vio puede tardar ese día en ver la nueva.
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=2592000"
+
+[[headers]]
+  for = "/sounds/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=2592000"
+
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=2592000"

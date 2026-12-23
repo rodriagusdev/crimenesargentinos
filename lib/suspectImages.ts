@@ -7,6 +7,7 @@ export const SUSPECT_IMAGES: Record<string, string> = {
   // Nivel 2 (Casos 2, 8, 9)
   "enano orejón": "/images/suspects/level2/Cara_Enano_Orejon_Sospechoso.webp",
   "enano orejon": "/images/suspects/level2/Cara_Enano_Orejon_Sospechoso.webp",
+  "imitador de messi": "/images/suspects/level2/Cara_Imitador_Messi_Sospechoso.webp",
   "la pulga mesías": "/images/suspects/level2/Cara_Imitador_Messi_Sospechoso.webp",
   "la pulga mesias": "/images/suspects/level2/Cara_Imitador_Messi_Sospechoso.webp",
   "pedro lanza": "/images/suspects/level2/Cara_Pedro_Lanza_Sospechoso.webp",
@@ -27,6 +28,15 @@ export const SUSPECT_IMAGES: Record<string, string> = {
   "susanita albina": "/images/suspects/level5/suspect_level_5_susana.webp",
   "lizy travaglani": "/images/suspects/level5/suspect_level_5_lizy.webp",
 };
+
+// Personajes renombrados: la base de datos todavía trae el nombre anterior
+const RENAMED_SUSPECTS: Record<string, string> = {
+  "la pulga mesías": "Imitador de Messi",
+};
+
+export function resolveSuspectName(name: string): string {
+  return RENAMED_SUSPECTS[name.trim().toLowerCase()] ?? name;
+}
 
 export function resolveSuspectImage(name?: string, image?: string | null): string | null {
   if (image && image.trim().length > 0) return image;

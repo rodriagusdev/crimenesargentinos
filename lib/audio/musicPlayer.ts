@@ -18,16 +18,15 @@ export class MusicPlayer {
     this.hasUserGesture = hasUserGesture;
   }
 
-  /** First user gesture: create/resume the music if it was requested before the gesture. */
-  onUserGesture(): void {
+  /**
+   * User gesture: create/resume the music if it was requested before the gesture.
+   * Devuelve false si el navegador rechazó la reproducción (hay que reintentar en el próximo gesto).
+   */
+  async onUserGesture(): Promise<boolean> {
     this.hasUserGesture = true;
-    if (this.isMusicDesired) {
-      if (!this.musicAudio) {
-        this.playCurrentTrack();
-      } else if (this.musicAudio.paused) {
-        this.musicAudio.play().catch(() => {});
-      }
-    }
+    if (!this.isMusicDesired) return true;
+    if (!this.musicAudio) return this.playCurrentTrack();
+    return this.musicAudio.play().then(() => true, () => false);
   }
 
   applyVolume(): void {
@@ -58,10 +57,11 @@ export class MusicPlayer {
     this.playCurrentTrack();
   }
 
-  private playCurrentTrack(): void {
-    if (typeof window === "undefined" || !this.isMusicDesired) return;
+  /** Resuelve en true cuando la pista empezó a sonar. */
+  private async playCurrentTrack(): Promise<boolean> {
+    if (typeof window === "undefined" || !this.isMusicDesired) return false;
     // Defer creating/downloading the music until the first user gesture (handled in onUserGesture)
-    if (!this.hasUserGesture) return;
+    if (!this.hasUserGesture) return false;
 
     const currentUrl = this.musicPlaylist[this.currentTrackIndex] || "/sounds/songdefault.mp3";
 
@@ -95,12 +95,8 @@ export class MusicPlayer {
 
     this.applyVolume();
 
-    const playPromise = this.musicAudio.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // Autoplay policy prevented playback until first user gesture; listener is already attached
-      });
-    }
+    // Si el navegador la rechaza (política de autoplay), audioManager reintenta en el próximo gesto
+    return this.musicAudio.play().then(() => true, () => false);
   }
 
   /** Warm up the next track only when the current one has less than ~10 s left. */

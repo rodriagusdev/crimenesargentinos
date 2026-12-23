@@ -55,7 +55,7 @@ export default function HomeNav({ className = "", transparent = false }: { class
           <span className="hidden sm:inline">{t("howToPlay")}</span>
         </Link>
         <Link
-          href="/acerda-de?desde=principal"
+          href="/acerca-de?desde=principal"
           onMouseEnter={playKey}
           aria-label={t("about")}
           className="flex items-center justify-center size-8 sm:size-auto rounded-xl border border-[#FFF3C7]/25 sm:border-0 text-xs sm:text-[10px] sm:px-3 sm:py-3.5 hover:text-[#E1C380]"

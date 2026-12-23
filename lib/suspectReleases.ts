@@ -31,7 +31,7 @@ export const SUSPECT_RELEASES: SuspectRelease[] = [
       s("Gordo Tragasi", "level1/Cara_Gordo_Tragassi_Sospechoso.webp"),
       s("Porcelana Jr", "level1/Cara_Porcelana_Jr_Sospechoso.webp"),
       s("Enano Orejón", "level2/Cara_Enano_Orejon_Sospechoso.webp"),
-      s("La Pulga Mesías", "level2/Cara_Imitador_Messi_Sospechoso.webp"),
+      s("Imitador de Messi", "level2/Cara_Imitador_Messi_Sospechoso.webp"),
       s("Pedro Lanza", "level2/Cara_Pedro_Lanza_Sospechoso.webp"),
       s("Favatorro", "level3/suspect_level_3_favatorro.webp"),
       s("Mirtha la Chiquita", "level3/suspect_level_3_mirtha.webp"),
