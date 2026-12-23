@@ -66,7 +66,7 @@ export default function TrailerHistoriasScreen({ header }: { header?: ReactNode 
 
   return (
     <div className={`relative ${GAME_BG} min-h-svh px-3 sm:px-6 py-6 sm:py-12 pb-16 text-[#FFF3C7]`}>
-      <GameBackdrop glow="120,170,255" bright />
+      <GameBackdrop glow="120,170,255" bright belowNav={Boolean(header)} />
       <VideotecaSideDecor />
       {header && <div className="relative z-20 -mx-3 -mt-6 mb-6 sm:-mx-6 sm:-mt-12">{header}</div>}
       <CautionBar className="max-w-[85rem]" />

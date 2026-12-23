@@ -35,6 +35,13 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 días de caché
   },
+  // La página "Acerca de" estaba publicada como /acerda-de (con error de tipeo): los links viejos siguen funcionando
+  async redirects() {
+    return [
+      { source: "/acerda-de", destination: "/acerca-de", permanent: true },
+      { source: "/:locale(es|en)/acerda-de", destination: "/:locale/acerca-de", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

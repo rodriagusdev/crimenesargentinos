@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "../globals.css";
 import { Press_Start_2P } from "next/font/google";
+import ApiWarmup from "@/components/ApiWarmup";
+import VisitTracker from "@/components/analytics/VisitTracker";
 import SessionExpiryWatcher from "@/components/SessionExpiryWatcher";
 import SoundtrackPlayer from "@/components/audio/SoundtrackPlayer";
 import GlobalAudioControl from "@/components/audio/GlobalAudioControl";
@@ -37,6 +39,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
     <html lang={locale} className={`h-full antialiased`}>
       <body className={`${pressStart.className} ${pressStart.variable}`}>
         <LocaleProvider initialLocale={locale}>
+          <ApiWarmup />
+          <VisitTracker />
           <SessionExpiryWatcher />
           <SoundtrackPlayer />
           <GlobalAudioControl />

@@ -27,18 +27,18 @@ export default function GlobalAudioControl() {
   const isMuted = useAudioStore((state) => state.isMuted);
   const masterVolume = useAudioStore((state) => state.masterVolume);
   const toggleMute = useAudioStore((state) => state.toggleMute);
-  // En el panel de admin, abajo a la izquierda está "Cerrar sesión": ahí el control va a la derecha
   const pathname = useAppPathname();
-  // A la derecha en el panel de admin (tapaba el logout) y en /principal (tapaba la ficha del jugador)
-  const onRight = pathname.startsWith("/admin") || pathname === "/principal";
+  // A la derecha en /principal (tapaba la ficha del jugador); ahí va más arriba por el badge de Netlify (64 px de alto)
+  const onRight = pathname === "/principal";
 
-  if (!mounted) return null;
+  // En el panel de admin no suena nada (SoundtrackPlayer corta música y ambiente) y el control tapaba contenido
+  if (!mounted || pathname.startsWith("/admin")) return null;
 
   return (
     <>
       {/* Floating Audio Gadget */}
       <div
-        className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] ${onRight ? "right-4" : "left-4"} z-20 flex items-center gap-3`}
+        className={`fixed ${onRight ? "right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))]" : "left-4 bottom-[max(1rem,env(safe-area-inset-bottom))]"} z-20 flex items-center gap-3`}
       >
         {pathname === "/principal" && <LanguageSwitcher />}
         <div

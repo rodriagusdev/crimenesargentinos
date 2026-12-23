@@ -15,10 +15,11 @@ export class AmbientSoundscape {
   private rainCycleTimer: ReturnType<typeof setTimeout> | null = null;
   private seamlessRainCache: AudioBuffer | null = null;
 
-  constructor(private readonly engine: AudioEngine) {}
+  constructor(private readonly engine: AudioEngine, private hasUserGesture: boolean) {}
 
   /** First user gesture: start the soundscape if it was requested before the gesture. */
   onUserGesture(): void {
+    this.hasUserGesture = true;
     if (this.isAmbientDesired && !this.rainSource) {
       this.start();
     }
@@ -38,6 +39,8 @@ export class AmbientSoundscape {
   async start(): Promise<void> {
     if (typeof window === "undefined") return;
     this.isAmbientDesired = true;
+    // Antes del primer gesto el navegador no deja sonar nada: no se bajan la lluvia ni la radio (sigue en onUserGesture)
+    if (!this.hasUserGesture) return;
 
     const ctx = this.engine.initContext();
     if (!ctx) return;
@@ -308,7 +311,7 @@ export class AmbientSoundscape {
   }
 
   resume(): void {
-    if (this.isAmbientDesired) {
+    if (this.isAmbientDesired && this.hasUserGesture) {
       this.applyVolume();
       if (!this.isRaining && !this.rainCycleTimer) {
         this.scheduleNextRainShower(3000);

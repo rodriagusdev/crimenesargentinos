@@ -34,7 +34,7 @@ export default function FicheroScreen({ showPreviewToggle = true, header }: Prop
 
   return (
     <div className={`relative ${GAME_BG} min-h-svh overflow-x-clip px-3 sm:px-6 pb-12 text-[#FFF3C7]`}>
-      <GameBackdrop glow="245,158,11" />
+      <GameBackdrop glow="245,158,11" belowNav={Boolean(header)} />
       {header && <div className="relative z-20 -mx-3 sm:-mx-6 mb-4">{header}</div>}
       <CautionBar className="max-w-5xl" />
       <div className="relative max-w-5xl mx-auto pt-28 sm:pt-32">

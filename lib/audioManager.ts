@@ -31,7 +31,7 @@ class AudioManager {
       () => (this.engine.isMuted ? 0 : this.engine.masterVolume * this.engine.musicVolume),
       hasUserGesture,
     );
-    this.ambient = new AmbientSoundscape(this.engine);
+    this.ambient = new AmbientSoundscape(this.engine, hasUserGesture);
 
     if (typeof window !== "undefined") {
       this.initUserGestureResume();
@@ -39,13 +39,21 @@ class AudioManager {
   }
 
   private initUserGestureResume(): void {
-    const resumeOnInteraction = () => {
+    // Solo eventos que el navegador acepta como permiso para reproducir: con el dedo, touchstart y pointerdown
+    // todavía no lo son (recién al levantarlo), y el play() de la música se rechazaba sin volver a intentarse
+    const events = ["pointerdown", "pointerup", "touchend", "click", "keydown"] as const;
+    let started = false;
+
+    const onInteraction = async () => {
+      const { userActivation } = navigator as Navigator & { userActivation?: { isActive: boolean } };
+      // Escape, un scroll con el dedo, etc. no habilitan el audio: se espera al próximo gesto
+      if (userActivation && !userActivation.isActive) return;
+
       this.engine.resumeIfSuspended();
-      // The music <audio> element is created here (first gesture), so no MP3 is downloaded on page load
-      this.music.onUserGesture();
-      this.ambient.onUserGesture();
-      // Schedule audio preloading during idle cycles so it doesn't stutter the first click
-      if (typeof window !== "undefined") {
+      if (!started) {
+        started = true;
+        this.ambient.onUserGesture();
+        // Schedule audio preloading during idle cycles so it doesn't stutter the first click
         const scheduleIdle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
         if (typeof scheduleIdle === "function") {
           scheduleIdle(() => this.preload().catch(() => {}));
@@ -53,14 +61,15 @@ class AudioManager {
           setTimeout(() => this.preload().catch(() => {}), 150);
         }
       }
-      window.removeEventListener("pointerdown", resumeOnInteraction);
-      window.removeEventListener("keydown", resumeOnInteraction);
-      window.removeEventListener("touchstart", resumeOnInteraction);
+
+      // The music <audio> element is created here (first gesture), so no MP3 is downloaded on page load.
+      // Los listeners quedan hasta que la música suena de verdad: si el navegador la rechaza, se reintenta
+      if (await this.music.onUserGesture()) {
+        events.forEach((event) => window.removeEventListener(event, onInteraction));
+      }
     };
 
-    window.addEventListener("pointerdown", resumeOnInteraction, { passive: true });
-    window.addEventListener("keydown", resumeOnInteraction, { passive: true });
-    window.addEventListener("touchstart", resumeOnInteraction, { passive: true });
+    events.forEach((event) => window.addEventListener(event, onInteraction, { passive: true }));
   }
 
   private applyGains(): void {

@@ -109,7 +109,7 @@ export default function CasePicker({ catalog, onEdit, onBack }: Props) {
 
       {/* En pantallas chicas no hay vista previa al costado: se edita directo */}
       {selection.kind === "ready" && (
-        <button type="button" onClick={() => onEdit(selection.loaded)} className="fixed bottom-5 right-5 rounded-md bg-[#E1C380] px-4 py-2 text-sm font-medium text-[#0a0f18] shadow-lg lg:hidden">
+        <button type="button" onClick={() => onEdit(selection.loaded)} className="fixed bottom-32 right-5 rounded-md bg-[#E1C380] px-4 py-2 text-sm font-medium text-[#0a0f18] shadow-lg lg:hidden">
           {t("editCase", { id: selection.caseId })}
         </button>
       )}

@@ -13,11 +13,11 @@ const METADATA: Record<Locale, Metadata> = {
   },
 };
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/acerda-de">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/acerca-de">): Promise<Metadata> {
   return METADATA[localeFromParam((await params).locale)];
 }
 
-export default async function AcercaDePage({ searchParams }: PageProps<"/[locale]/acerda-de">) {
+export default async function AcercaDePage({ searchParams }: PageProps<"/[locale]/acerca-de">) {
   const { desde } = await searchParams;
   return <AboutPage returnTo={desde === "principal" ? "/principal" : "/login"} />;
 }

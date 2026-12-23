@@ -70,6 +70,11 @@ async function request<T>(method: "GET" | "POST" | "PUT" | "DELETE", path: strin
   return (text ? JSON.parse(text) : undefined) as T;
 }
 
+// GET de un endpoint propio del panel (ej. estadísticas), con los mismos mensajes de error
+export function adminGet<T>(path: string): Promise<T> {
+  return request("GET", path);
+}
+
 // CRUD genérico del backend (solo administradores): /{controller}/GetAll, /Agregar, /Actualizar, /Eliminar
 export function listRows(controller: string): Promise<AdminRow[]> {
   return request("GET", `/${controller}/GetAll`);

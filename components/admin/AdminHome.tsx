@@ -6,6 +6,8 @@ import { adminGroups, adminGroupTitles, adminTables } from "@/lib/adminTables";
 import { defineMessages } from "@/lib/i18n/messages";
 import { useLocale } from "@/stores/useLocaleStore";
 import AdminIcon from "./AdminIcon";
+import { STATS_PATH } from "./AdminShell";
+import { statsMessages } from "./stats/StatsScreen.messages";
 import NewCaseButton from "./NewCaseButton";
 
 const messages = defineMessages({
@@ -16,6 +18,7 @@ const messages = defineMessages({
 // Inicio del panel: las tablas de jugabilidad agrupadas
 export default function AdminHome() {
   const t = useT(messages);
+  const tStats = useT(statsMessages);
   const locale = useLocale();
 
   return (
@@ -27,6 +30,20 @@ export default function AdminHome() {
         </div>
         <NewCaseButton />
       </header>
+
+      <Link
+        href={STATS_PATH}
+        className="group flex items-center gap-4 rounded-xl border border-[#E1C380]/25 bg-[#E1C380]/[0.05] p-5 transition-all hover:border-[#E1C380]/50 hover:bg-[#E1C380]/[0.08]"
+      >
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#E1C380]/15 text-[#E1C380]">
+          <AdminIcon name="chart" className="size-5" />
+        </span>
+        <span className="flex-1">
+          <span className="block text-sm font-semibold text-slate-100">{tStats("navLabel")}</span>
+          <span className="mt-0.5 block text-sm text-slate-400">{tStats("homeCard")}</span>
+        </span>
+        <AdminIcon name="arrowRight" className="size-4 text-slate-600 transition-all group-hover:text-[#E1C380] group-hover:translate-x-0.5" />
+      </Link>
 
       {adminGroups.map((group) => (
         <section key={group} className="flex flex-col gap-3">

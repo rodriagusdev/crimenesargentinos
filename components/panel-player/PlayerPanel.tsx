@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import UserInfo from "./UserInfo";
+import CafecitoButton from "@/components/buttons/CafecitoButton";
 import { useAuth } from "@/hooks/useAuth";
 import { useAudioStore } from "@/stores/useAudioStore";
 import { useT } from "@/hooks/useT";
@@ -52,10 +53,10 @@ export default function PlayerPanel() {
         </Link>
       </div>
 
-      {/* ACERCA DE */}
-      <div>
+      {/* ACERCA DE y, al lado, la taza de Cafecito (no suma altura al panel) */}
+      <div className="flex gap-2">
         <Link
-          href="/acerda-de?desde=principal"
+          href="/acerca-de?desde=principal"
           onClick={() => playSfx("click")}
           onMouseEnter={() => playSfx("typewriter")}
           className="
@@ -72,6 +73,7 @@ export default function PlayerPanel() {
         >
           <span>{t("about")}</span>
         </Link>
+        <CafecitoButton variant="icon" />
       </div>
 
       {/* 3. BOTON SALIR / CERRAR SESION */}

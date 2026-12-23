@@ -82,7 +82,7 @@ export default function Principal() {
       {/* CONTENIDO PRINCIPAL: DISTRIBUCIÓN DE PANELES DE INVESTIGACIÓN (z-10)       */}
       {/* ========================================================================= */}
       {/* En escritorio todo entra en el alto de la ventana (el 6% más chico es global, en globals.css): sin scroll de página; si una columna no entrara, se desplaza por dentro */}
-      <div className="relative z-10 min-h-svh xl:h-svh p-4 pb-20 md:p-6 md:pb-6 xl:p-6">
+      <div className="relative z-10 min-h-svh xl:h-svh p-4 pb-32 md:p-6 md:pb-32 xl:p-6">
         <div className="mx-auto grid gap-6 grid-cols-1 md:grid-cols-2 xl:h-full xl:grid-cols-[300px_minmax(0,1fr)_320px]">
           {/* PANEL IZQUIERDO / COLUMNA 1 TABLET: FICHA POLICIAL Y CERRAR SESIÓN */}
           <aside className={`order-1 md:order-1 xl:order-1 md:col-span-1 xl:col-span-1 ${COLUMN}`}>

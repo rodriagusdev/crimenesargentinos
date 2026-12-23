@@ -3,7 +3,7 @@ import ILevelLocations from "@/models/ILevelLocations";
 import IDialog from "@/models/IDialog";
 import { IGameData } from "@/models/IGameData";
 import { API_URL, authHeaders, handleUnauthorized } from "@/lib/api";
-import { resolveSuspectImage } from "@/lib/suspectImages";
+import { resolveSuspectImage, resolveSuspectName } from "@/lib/suspectImages";
 import { getCalibratedProvinceCoordinates } from "@/lib/mapCalibration";
 import { introForScene } from "@/lib/locationIntros";
 import { resolveImageUrl } from "@/lib/imageUrls";
@@ -129,6 +129,7 @@ export async function getGameData(levelId: number): Promise<IGameData> {
       if (data?.suspects && Array.isArray(data.suspects)) {
         data.suspects = data.suspects.map((s) => ({
           ...s,
+          name: resolveSuspectName(s.name),
           image: resolveSuspectImage(s.name, s.image),
         }));
       }
